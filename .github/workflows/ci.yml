@@ -1,0 +1,34 @@
+name: CI Docker Fullstack App
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ✅ Checkout source code
+        uses: actions/checkout@v4
+
+      - name: 🐳 Set up Docker
+        uses: docker/setup-buildx-action@v3
+
+      - name: 🔧 Build containers
+        run: |
+          docker compose build
+
+      - name: 🚀 Run containers
+        run: |
+          docker compose up -d
+
+      - name: ✅ Check running containers
+        run: |
+          docker ps
+
+      - name: 🧹 Stop containers
+        run: |
+          docker compose down
